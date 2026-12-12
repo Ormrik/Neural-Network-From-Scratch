@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digit Recogniser</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Handwritten Digit Recogniser</h1>
+    <p class="subtitle">A neural network built from scratch with NumPy (784 → 128 → 64 → 10)</p>
+
+    <div class="layout">
+      <section class="draw-panel">
+        <canvas id="canvas" width="280" height="280"></canvas>
+        <div class="buttons">
+          <button id="predict-btn">Predict</button>
+          <button id="clear-btn" class="secondary">Clear</button>
+        </div>
+        <p class="hint">Draw one large digit in the middle of the box.</p>
+      </section>
+
+      <section class="result-panel">
+        <div class="prediction">
+          <span class="label">Prediction</span>
+          <span id="predicted-digit">–</span>
+        </div>
+        <div id="bars"></div>
+      </section>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
