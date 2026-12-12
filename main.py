@@ -3,7 +3,7 @@ from dataset.load_data import load_mnist
 from training.train import train
 from training.plots import save_plots
 
-EPOCHS = 2          # start small to check everything works, then change to 20
+EPOCHS = 20         # start small to check everything works, then change to 20
 BATCH_SIZE = 64
 LEARNING_RATE = 0.1
 
