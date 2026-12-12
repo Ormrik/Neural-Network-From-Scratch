@@ -126,4 +126,31 @@ Draw a digit with the mouse and get the predicted digit plus a confidence bar fo
 ## Project structure
 
 ```
-neural_network/   layers, activations, forward, backward,
+neural_network/   layers, activations, forward, backward, loss, optimizer
+training/         train, evaluate, plots, analysis, experiments
+pytorch/          comparison.py
+interface/        Flask backend + HTML/CSS/JS drawing app
+tests/            sanity tests and gradient checks
+dataset/          MNIST loader
+results/          graphs, result tables and trained weights
+main.py           trains the model and saves weights
+```
+
+## How to run
+
+```bash
+git clone https://github.com/Ormrik/Neural-Network-From-Scratch.git
+cd Neural-Network-From-Scratch
+python -m venv venv
+venv\Scripts\activate            # Windows (Mac/Linux: source venv/bin/activate)
+pip install -r requirements.txt
+
+python -m interface.app          # web app at http://127.0.0.1:5000 (uses the included trained weights)
+python main.py                   # retrain and regenerate graphs and weights
+python -m tests.test_step3       # gradient check
+python -m pytorch.comparison     # NumPy vs PyTorch
+python -m training.analysis      # confusion matrix and error analysis
+python -m training.experiments   # hyperparameter experiments
+```
+
+The trained weights (`results/model.npz`) are included, so the web app works right after installing. Run `python main.py` to retrain.
