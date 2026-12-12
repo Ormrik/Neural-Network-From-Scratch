@@ -117,12 +117,6 @@ Each setting was trained for 5 epochs (single run, one seed), changing one thing
 - **Diminishing returns on width:** 256-128 is no better than 128-64 but about 1.7× slower.
 - **Learning rate and batch size:** at a fixed number of epochs, a higher learning rate and a smaller batch (more weight updates) both converge faster. Differences under about 0.3 points are within single-run noise.
 
-## Interactive demo
-
-Draw a digit with the mouse and get the predicted digit plus a confidence bar for each of the 10 classes. The server crops, scales and centres the drawing to match how MNIST digits were prepared.
-
-![Interface screenshot](results/interface.png)
-
 ## Project structure
 
 ```
