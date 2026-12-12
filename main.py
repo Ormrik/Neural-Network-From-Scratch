@@ -1,13 +1,20 @@
-import matplotlib.pyplot as plt
+import numpy as np
 from dataset.load_data import load_mnist
+from training.train import train
+from training.plots import save_plots
 
-X_train, y_train, X_test, y_test = load_mnist()
-print(X_train.shape, X_test.shape)   # (60000, 784) (10000, 784)
+EPOCHS = 2          # start small to check everything works, then change to 20
+BATCH_SIZE = 64
+LEARNING_RATE = 0.1
 
-fig, axes = plt.subplots(2, 5, figsize=(8, 4))
-for i, ax in enumerate(axes.flat):
-    ax.imshow(X_train[i].reshape(28, 28), cmap="gray")
-    ax.set_title(f"Label: {y_train[i]}")
-    ax.axis("off")
-plt.savefig("results/samples.png")
-plt.show()
+if __name__ == "__main__":
+    X_train, y_train, X_test, y_test = load_mnist()
+    params, history = train(X_train, y_train, X_test, y_test,
+                            epochs=EPOCHS, batch_size=BATCH_SIZE,
+                            learning_rate=LEARNING_RATE)
+
+    np.savez("results/model.npz", **params)     # saved weights, used later by the web interface
+    save_plots(history)
+
+    print(f"\nFinal test accuracy: {history['test_acc'][-1]:.2%}")
+    print(f"Training time: {history['train_seconds']:.1f}s")
